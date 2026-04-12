@@ -881,32 +881,7 @@ export function Navigation() {
                 تماس با ما
               </Button>
             </Link>
-            <Link href="/cart" prefetch={true} className="inline-flex">
-              <Button
-                aria-label="سبد خرید"
-                className="relative h-11 w-11 rounded-full bg-amber-600 p-0 text-white shadow-lg transition-all duration-300 hover:bg-amber-700"
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 3h2l.4 2M7 13h10l4-8H5.4m1.6 8l-1.5 5h13.5M8 21a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z"
-                  />
-                </svg>
-                <span className="sr-only">سبد خرید</span>
-                {totalQuantity > 0 ? (
-                  <span className="absolute -left-1.5 -top-1.5 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-md">
-                    {cartCountLabel}
-                  </span>
-                ) : null}
-              </Button>
-            </Link>
+            
             {session ? (
               <Link href="/profile" prefetch={true} className="w-full">
                 <Button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2">
