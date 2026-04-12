@@ -126,7 +126,7 @@ export default function Footer() {
               {/* Social Media Icons */}
               <div className="space-y-3">
                 <a
-                  href="https://t.me/mersadltd" //@mersadltd
+                  href="https://t.me/bazarheratkarimi" //@bazarheratkarimi
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-social-icon flex items-center gap-3 p-3 bg-sky-500 hover:bg-sky-600 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg group"
@@ -146,7 +146,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="https://wa.me/93702185538"
+                  href="https://wa.me/93791954490"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-social-icon flex items-center gap-3 p-3 bg-green-500 hover:bg-green-600 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg group"

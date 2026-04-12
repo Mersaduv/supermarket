@@ -306,7 +306,7 @@ export default function ContactPage() {
                   <h3 className="contact-info-card-title">شبکه‌های اجتماعی</h3>
                   <div className="flex flex-wrap gap-3 mt-3">
                     <a
-                      href="https://t.me/mersadltd"
+                      href="https://t.me/bazarheratkarimi"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="contact-social-link bg-sky-500 hover:bg-sky-600"
@@ -317,7 +317,7 @@ export default function ContactPage() {
                       <span>تلگرام</span>
                     </a>
                     <a
-                      href="https://wa.me/93702185538"
+                      href="https://wa.me/93791954490"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="contact-social-link bg-green-500 hover:bg-green-600"

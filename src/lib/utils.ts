@@ -59,7 +59,7 @@ export function generateSlug(text: string): string {
     // Limit length
     .substring(0, 60);
 }
-export const phoneNumber = "+93702185538";
+export const phoneNumber = "+93791954490";
 
 // Get all descendant category IDs for a given parent category
 export async function getAllDescendantCategoryIds(parentCategoryId: string): Promise<string[]> {
