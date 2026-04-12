@@ -113,23 +113,43 @@ model User {
 }
 
 model Order {
-  id          String      @id @default(uuid())
-  productId   String
-  productName String
-  quantity    Int
+  id           String      @id @default(uuid())
+  productId    String
+  productName  String
+  quantity     Int
+  totalItems   Int         @default(1)
   desiredPrice Float
   customerName String
   customerPhone String
-  status      OrderStatus @default(PENDING)
-  notes       String?
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-  userId      String?
-  user        User?       @relation(fields: [userId], references: [id])
+  status       OrderStatus @default(PENDING)
+  notes        String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  userId       String?
+  user         User?       @relation(fields: [userId], references: [id])
+  items        OrderItem[]
 
   @@index([userId])
   @@index([status])
   @@index([createdAt])
+}
+
+model OrderItem {
+  id          String   @id @default(uuid())
+  orderId     String
+  productId   String
+  productName String
+  productSlug String?
+  productImage String?
+  quantity    Int
+  unitPrice   Float?
+  totalPrice  Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([productId])
 }
 
 enum Role {

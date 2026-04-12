@@ -269,6 +269,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                   description={product.description}
                   imageUrls={product.imageUrls}
                   category={product.category}
+                  price={product.price}
+                  bestSelling={product.bestSelling}
+                  createdAt={product.createdAt.toISOString()}
                 />
               ))}
             </div>

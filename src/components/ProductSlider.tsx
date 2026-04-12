@@ -10,6 +10,7 @@ interface Product {
   name: string;
   description: string;
   imageUrls: string[];
+  price?: number | null;
   bestSelling: boolean;
   createdAt: string;
   category: {
@@ -234,8 +235,7 @@ export default function ProductSlider({
 
   return (
     <div className="w-full mb-12">
-      {/* Main Container with Red Background */}
-      <div className="bg-red-500 rounded-2xl p-6">
+      <div className="rounded-[30px] bg-[linear-gradient(135deg,#1f3b2c_0%,#355d42_50%,#d69f3a_100%)] p-6">
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Left Side - Product Slider */}
           <div className="flex-1 overflow-hidden">
@@ -261,7 +261,7 @@ export default function ProductSlider({
                   pathname: '/products',
                   query: queryParams
                 }}
-                className="bg-white text-red-500 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-200 flex items-center gap-2"
+                className="flex items-center gap-2 rounded-2xl bg-white px-6 py-3 font-bold text-emerald-800 transition-colors duration-200 hover:bg-stone-100"
               >
                 <span>مشاهده همه</span>
                 <svg
@@ -344,10 +344,10 @@ export default function ProductSlider({
                       key={product.id}
                       href={`/products/${product.slug}`}
                       prefetch={true}
-                      className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group relative flex-shrink-0 w-56 sm:w-64 lg:w-72 cursor-pointer hover:scale-105"
+                      className="group relative w-56 flex-shrink-0 overflow-hidden rounded-[26px] border border-stone-100 bg-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl sm:w-64 lg:w-72"
                     >
                       {/* Product Image */}
-                      <div className="relative h-48 w-full bg-gray-50 overflow-hidden">
+                      <div className="relative h-48 w-full overflow-hidden bg-stone-50">
                         {product.imageUrls && product.imageUrls.length > 0 ? (
                           <Image
                             src={product.imageUrls[0]}
@@ -379,28 +379,25 @@ export default function ProductSlider({
 
                       {/* Product Info */}
                       <div className="p-4">
-                        {/* Breadcrumb */}
                         <div className="mb-2">
-                          <div className="flex items-center text-xs text-gray-500">
-                            <svg
-                              className="w-3 h-3 ml-1"
-                              fill="currentColor"
-                              viewBox="0 0 20 20"
-                            >
-                              <path
-                                fillRule="evenodd"
-                                d="M9.504 1.132a1 1 0 01.992 0l1.75 1a1 1 0 11-.992 1.736L10 3.152l-1.254.716a1 1 0 11-.992-1.736l1.75-1zM5.618 4.504a1 1 0 01-.372 1.364L5.016 6l.23.132a1 1 0 11-.992 1.736L3 7.723V8a1 1 0 01-2 0V6a.996.996 0 01.52-.878l1.734-.99a1 1 0 011.364.372zm8.764 0a1 1 0 011.364-.372l1.734.99A.996.996 0 0118 6v2a1 1 0 11-2 0v-.277l-1.254.145a1 1 0 11-.992-1.736L14.984 6l-.23-.132a1 1 0 01-.372-1.364zm-7 4a1 1 0 011.364-.372L10 8.848l1.254-.716a1 1 0 11.992 1.736L11 10.723V12a1 1 0 11-2 0v-1.277l-1.254-.145a1 1 0 01-.372-1.364zM3 11a1 1 0 011 1v1.277l1.254.145a1 1 0 11-.992 1.736l-1.734-.99A.996.996 0 012 14v-2a1 1 0 011-1zm14 0a1 1 0 011 1v2a.996.996 0 01-.52.878l-1.734.99a1 1 0 11-.992-1.736L16 13.277V12a1 1 0 011-1zm-9.618 5.504a1 1 0 011.364-.372l.254.145V16a1 1 0 112 0v-1.277l.254-.145a1 1 0 11.992 1.736l-1.735.992a.995.995 0 01-1.022 0l-1.735-.992a1 1 0 01-.372-1.364z"
-                                clipRule="evenodd"
-                              />
-                            </svg>
-                            <span className="truncate">{breadcrumbPath}</span>
-                          </div>
+                          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                            {breadcrumbPath}
+                          </span>
                         </div>
 
-                        {/* Product Title */}
-                        <h3 className="font-bold text-sm text-gray-800 line-clamp-2 group-hover:text-indigo-600 transition-colors duration-200">
+                        <h3 className="font-bold text-sm text-stone-800 line-clamp-2 group-hover:text-emerald-700 transition-colors duration-200">
                           {product.name}
                         </h3>
+                        <div className="mt-3 rounded-[22px] border border-sky-100 bg-[linear-gradient(135deg,rgba(239,246,255,0.98),rgba(224,242,254,0.9))] px-3.5 py-3 shadow-[0_16px_30px_-24px_rgba(2,132,199,0.55)] ring-1 ring-sky-100/80">
+                          <span className="block text-[11px] font-semibold tracking-[0.08em] text-sky-600">
+                            قیمت هر واحد
+                          </span>
+                          <span className="mt-1.5 block text-lg font-extrabold leading-none text-sky-950">
+                            {product.price
+                              ? `${new Intl.NumberFormat("fa-IR").format(product.price)} AFN`
+                              : "استعلام قیمت"}
+                          </span>
+                        </div>
                       </div>
                     </Link>
                   );

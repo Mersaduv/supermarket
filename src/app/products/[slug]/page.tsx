@@ -4,7 +4,7 @@ import { ProductImageGallery } from "@/components/ProductImageGallery";
 import { ProductSiteItems } from "@/components/ProductSiteItems";
 import { ProductTabs } from "@/components/ProductTabs";
 import ParentCategoryProductSlider from "@/components/ParentCategoryProductSlider";
-import { OrderButton } from "@/components/OrderButton";
+import { ProductPurchasePanel } from "@/components/ProductPurchasePanel";
 import { Metadata } from "next";
 import Link from "next/link";
 
@@ -199,21 +199,41 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {/* Product Info */}
             <div className="w-full lg:w-1/2 mt-20">
               <div className="mb-6">
-                <span className="inline-block bg-indigo-100 text-indigo-800 rounded-full px-3 py-1 text-sm font-medium mb-3">
+                <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-800 mb-3">
                   {product.category.name}
                 </span>
-                <div className="border-2 border-indigo-600 flex justify-center items-center p-4 rounded-2xl">
-                  <h1 className="text-3xl text-center font-bold text-gray-500 leading-tight line-clamp-3 overflow-hidden text-ellipsis">
+                <div className="flex justify-center items-center rounded-[28px] border-2 border-emerald-700 bg-white/80 p-4">
+                  <h1 className="text-center text-3xl font-bold leading-tight text-stone-700 line-clamp-3 overflow-hidden text-ellipsis">
                     {product.name}
                   </h1>
                 </div>
               </div>
-              <hr className="my-10" />
+              <div className="mb-6 rounded-3xl border border-stone-200 bg-stone-50 p-5 text-stone-600">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div>
+                    <p className="text-sm font-medium text-stone-500">مدل همکاری</p>
+                    <p className="mt-2 leading-7">
+                      این محصول برای ثبت سفارش عمده، استعلام و هماهنگی مستقیم با تیم فروش ارائه می‌شود.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-stone-500">قیمت هر واحد</p>
+                    <p className="mt-2 text-2xl font-bold text-stone-900">
+                      {product.price
+                        ? `${new Intl.NumberFormat("fa-IR").format(product.price)} افغانی`
+                        : "پس از ثبت درخواست اعلام می‌شود"}
+                    </p>
+                  </div>
+                </div>
+              </div>
               <div className="">
-                <OrderButton
+                <ProductPurchasePanel
                   productId={product.id}
-                  productName={product.name}
-                  productPrice={product.price ?? undefined}
+                  slug={product.slug}
+                  name={product.name}
+                  imageUrl={product.imageUrls[0] ?? null}
+                  categoryName={product.category.name}
+                  unitPrice={product.price ?? null}
                 />
               </div>
             </div>

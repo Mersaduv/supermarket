@@ -5,14 +5,27 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
+interface OrderItem {
+  id: string;
+  productId: string;
+  productName: string;
+  productSlug?: string | null;
+  productImage?: string | null;
+  quantity: number;
+  unitPrice?: number | null;
+  totalPrice: number;
+}
+
 interface Order {
   id: string;
   productName: string;
   quantity: number;
+  totalItems: number;
   desiredPrice: number;
   status: string;
   createdAt: string;
-  notes?: string;
+  notes?: string | null;
+  items: OrderItem[];
 }
 
 const statusLabels = {
@@ -21,7 +34,7 @@ const statusLabels = {
   PREPARING: "در حال آماده‌سازی",
   READY: "آماده",
   DELIVERED: "تحویل داده شده",
-  CANCELLED: "لغو شده"
+  CANCELLED: "لغو شده",
 };
 
 const statusColors = {
@@ -30,7 +43,7 @@ const statusColors = {
   PREPARING: "bg-purple-100 text-purple-800",
   READY: "bg-green-100 text-green-800",
   DELIVERED: "bg-emerald-100 text-emerald-800",
-  CANCELLED: "bg-red-100 text-red-800"
+  CANCELLED: "bg-red-100 text-red-800",
 };
 
 export default function ProfilePage() {
@@ -48,16 +61,19 @@ export default function ProfilePage() {
     }
 
     try {
-      const response = await fetch(`/api/orders?userId=${userId}`);
-      const data = await response.json();
-      
+      const response = await fetch(`/api/orders?userId=${userId}&limit=50`);
+      const data = (await response.json()) as {
+        orders?: Order[];
+        error?: string;
+      };
+
       if (response.ok) {
         setOrders(data.orders || []);
       } else {
         setError(data.error || "خطا در دریافت سفارشات");
       }
-    } catch (error) {
-      console.error('Error fetching orders:', error);
+    } catch (fetchError) {
+      console.error("Error fetching orders:", fetchError);
       setError("خطا در دریافت سفارشات");
     } finally {
       setLoading(false);
@@ -74,29 +90,26 @@ export default function ProfilePage() {
   }, [status, session, fetchOrders]);
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('fa-IR').format(price);
+    return new Intl.NumberFormat("fa-IR").format(price);
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('fa-IR');
+    return new Date(dateString).toLocaleDateString("fa-IR");
   };
 
   const handleLogout = async () => {
     try {
-      // Close mobile menu if open
       window.dispatchEvent(new CustomEvent("closeMobileMenu"));
-      
-      // Reset scroll to top
       window.scrollTo({
         top: 0,
         left: 0,
         behavior: "instant" as ScrollBehavior,
       });
-      
+
       await signOut({ redirect: false });
-      router.push('/');
-    } catch (error) {
-      console.error('Logout error:', error);
+      router.push("/");
+    } catch (logoutError) {
+      console.error("Logout error:", logoutError);
     }
   };
 
@@ -132,14 +145,13 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-8">
+    <div className="min-h-screen bg-stone-50">
+      <div className="bg-[linear-gradient(135deg,#1f3b2c_0%,#355d42_48%,#d69f3a_100%)] text-white py-8">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold">پروفایل من</h1>
-              <p className="text-indigo-100 mt-2">سفارشات و اطلاعات حساب کاربری</p>
+              <p className="mt-2 text-white/80">پیگیری سفارش‌های ثبت‌شده از طریق سبد خرید</p>
             </div>
             <button
               onClick={handleLogout}
@@ -155,61 +167,65 @@ export default function ProfilePage() {
       </div>
 
       <div className="container mx-auto px-4 py-8">
-        {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+        {error ? (
+          <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-red-700">
             {error}
           </div>
-        )}
+        ) : null}
 
-        {/* Orders Section */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-xl font-bold text-gray-800">سفارشات من</h2>
-            <p className="text-gray-600 mt-1">تمام سفارشات ثبت شده شما</p>
+        <div className="overflow-hidden rounded-[30px] border border-stone-200 bg-white shadow-sm">
+          <div className="border-b border-stone-200 p-6">
+            <h2 className="text-xl font-bold text-stone-800">سفارش‌های من</h2>
+            <p className="mt-1 text-stone-600">تمام سفارش‌هایی که از طریق سبد خرید نهایی کرده‌اید</p>
           </div>
 
           {orders.length === 0 ? (
-            <div className="p-8 text-center">
-              <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="p-10 text-center">
+              <svg className="mx-auto mb-4 h-16 w-16 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-              <h3 className="text-lg font-medium text-gray-900 mb-2">هنوز سفارشی ثبت نکرده‌اید</h3>
-              <p className="text-gray-500 mb-4">برای ثبت سفارش، محصول مورد نظر خود را انتخاب کنید</p>
-              <Link
-                href="/products"
-                className="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
-              >
-                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                مشاهده محصولات
-              </Link>
+              <h3 className="text-lg font-medium text-stone-900 mb-2">هنوز سفارشی ثبت نکرده‌اید</h3>
+              <p className="mb-4 text-stone-500">برای ثبت سفارش، ابتدا محصولات مورد نظر خود را به سبد خرید اضافه کنید.</p>
+              <div className="flex justify-center gap-3">
+                <Link
+                  href="/products"
+                  className="inline-flex items-center rounded-2xl bg-emerald-700 px-4 py-2 text-white transition-colors hover:bg-emerald-800"
+                >
+                  مشاهده محصولات
+                </Link>
+                <Link
+                  href="/cart"
+                  className="inline-flex items-center rounded-2xl border border-stone-300 px-4 py-2 text-stone-700 transition-colors hover:bg-stone-100"
+                >
+                  مشاهده سبد خرید
+                </Link>
+              </div>
             </div>
           ) : (
-            <div className="divide-y divide-gray-200">
+            <div className="divide-y divide-stone-200">
               {orders.map((order) => (
-                <div key={order.id} className="p-6 hover:bg-gray-50 transition-colors">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div key={order.id} className="p-6 transition-colors hover:bg-stone-50">
+                  <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex-1">
-                      <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-lg font-semibold text-gray-900">{order.productName}</h3>
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${statusColors[order.status as keyof typeof statusColors]}`}>
+                      <div className="mb-3 flex flex-wrap items-center gap-3">
+                        <h3 className="text-lg font-semibold text-stone-900">{order.productName}</h3>
+                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${statusColors[order.status as keyof typeof statusColors]}`}>
                           {statusLabels[order.status as keyof typeof statusLabels]}
                         </span>
                       </div>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+
+                      <div className="grid gap-4 text-sm text-stone-600 md:grid-cols-4">
                         <div>
-                          <span className="font-medium">تعداد:</span>
-                          <span className="mr-2">{order.quantity}</span>
+                          <span className="font-medium">تعداد اقلام:</span>
+                          <span className="mr-2">{new Intl.NumberFormat("fa-IR").format(order.totalItems)}</span>
                         </div>
                         <div>
-                          <span className="font-medium">قیمت کل دلخواه:</span>
+                          <span className="font-medium">جمع تعداد:</span>
+                          <span className="mr-2">{new Intl.NumberFormat("fa-IR").format(order.quantity)}</span>
+                        </div>
+                        <div>
+                          <span className="font-medium">مبلغ ثبت‌شده:</span>
                           <span className="mr-2">{formatPrice(order.desiredPrice)} AFN</span>
-                        </div>
-                        <div>
-                          <span className="font-medium">قیمت هر عدد:</span>
-                          <span className="mr-2">{formatPrice(order.desiredPrice / order.quantity)} AFN</span>
                         </div>
                         <div>
                           <span className="font-medium">تاریخ سفارش:</span>
@@ -217,12 +233,42 @@ export default function ProfilePage() {
                         </div>
                       </div>
 
-                      {order.notes && (
-                        <div className="mt-3">
-                          <span className="font-medium text-gray-700">توضیحات:</span>
-                          <p className="text-gray-600 mt-1">{order.notes}</p>
+                      <div className="mt-4 grid gap-3">
+                        {order.items.map((item) => (
+                          <div key={item.id} className="rounded-2xl border border-stone-200 bg-white px-4 py-3">
+                            <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                              <div>
+                                <p className="font-semibold text-stone-900">{item.productName}</p>
+                                <p className="mt-1 text-sm text-stone-500">
+                                  {new Intl.NumberFormat("fa-IR").format(item.quantity)} عدد
+                                </p>
+                              </div>
+                              <div className="text-sm text-stone-500 md:text-left">
+                                <p>
+                                  {item.unitPrice
+                                    ? `مجموع این تعداد: ${formatPrice(item.totalPrice)} AFN`
+                                    : "قیمت هر واحد این قلم ثبت نشده است"}
+                                </p>
+                                {item.productSlug ? (
+                                  <Link
+                                    href={`/products/${item.productSlug}`}
+                                    className="mt-1 inline-flex font-semibold text-emerald-700 hover:text-emerald-800"
+                                  >
+                                    مشاهده محصول
+                                  </Link>
+                                ) : null}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {order.notes ? (
+                        <div className="mt-4 rounded-2xl bg-stone-100 px-4 py-3">
+                          <span className="font-medium text-stone-700">توضیحات:</span>
+                          <p className="mt-1 text-stone-600">{order.notes}</p>
                         </div>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </div>

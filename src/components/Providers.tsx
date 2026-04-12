@@ -1,16 +1,14 @@
 "use client";
 
 import { SessionProvider } from "next-auth/react";
-import { OrderModalProvider } from "@/contexts/OrderModalContext";
-import { OrderModal } from "@/components/OrderModal";
+import { CartProvider } from "@/contexts/CartContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
-      <OrderModalProvider>
+      <CartProvider>
         {children}
-        <OrderModal />
-      </OrderModalProvider>
+      </CartProvider>
     </SessionProvider>
   );
 }

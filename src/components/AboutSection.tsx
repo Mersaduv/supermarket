@@ -127,11 +127,11 @@ export default function AboutSection() {
             <div className="about-image-container relative">
               <div className="rounded-3xl overflow-hidden">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/logo2.png"
                   alt="شرکت مرصاد لمیتد"
                   width={600}
                   height={600}
-                  className="w-2/3 h-auto object-cover about-image-hover mx-auto"
+                  className="w-2/3 h-auto object-cover about-image-hover mx-auto rounded-2xl"
                   priority
                 />
               </div>

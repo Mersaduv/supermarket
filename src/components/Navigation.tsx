@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 import { phoneNumber } from "@/lib/utils";
 import { SearchAutocomplete } from "./SearchAutocomplete";
 import { useSession, signIn } from "next-auth/react";
-import { useOrderModal } from "@/contexts/OrderModalContext";
 import { useRouter, usePathname } from "next/navigation";
+import { useCart } from "@/contexts/CartContext";
 
 // Custom hook to track navigation height changes
 function useNavigationHeight() {
@@ -346,7 +346,7 @@ function buildCategoryTree(categories: Category[]): Category[] {
 
 export function Navigation() {
   const { data: session } = useSession();
-  const { isModalOpen } = useOrderModal();
+  const { totalQuantity } = useCart();
   const router = useRouter();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -507,6 +507,7 @@ export function Navigation() {
 
   // Build category tree
   const categoryTree = buildCategoryTree(categories);
+  const cartCountLabel = new Intl.NumberFormat("fa-IR").format(totalQuantity);
 
   // Handle phone login
   const handlePhoneLogin = async () => {
@@ -543,9 +544,7 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 transition-all duration-300 ease-in-out nav-height-transition ${
-        isModalOpen ? "z-[0]" : "z-[999]"
-      } ${
+      className={`fixed top-0 left-0 right-0 z-[999] transition-all duration-300 ease-in-out nav-height-transition ${
         isScrolled
           ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200"
           : "bg-white shadow-sm"
@@ -564,11 +563,11 @@ export function Navigation() {
             >
               <div className="py-2">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/logo2.png"
                   alt="logo"
                   width={64}
                   height={64}
-                  className="w-16 h-16"
+                  className="w-20 h-20 object-cover rounded-full"
                 />
               </div>
               <h1>شرکت مرصاد لمیتد</h1>
@@ -684,7 +683,34 @@ export function Navigation() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-2 space-x-reverse">
+          <div className="flex items-center gap-2">
+            <Link href="/cart" prefetch={true} className="hidden lg:inline-flex">
+              <Button
+                aria-label="سبد خرید"
+                className="relative flex h-12 w-12 items-center justify-center rounded-full bg-amber-600 p-0 text-white shadow-lg transition-all duration-300 hover:bg-amber-700"
+              >
+                <svg
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4m1.6 8l-1.5 5h13.5M8 21a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z"
+                  />
+                </svg>
+                <span className="sr-only">سبد خرید</span>
+                {totalQuantity > 0 ? (
+                  <span className="absolute -right-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-md">
+                    {cartCountLabel}
+                  </span>
+                ) : null}
+              </Button>
+            </Link>
+
             {/* Desktop User Button - only visible above mdx */}
             <Link href="/admin/login" className="hidden lg:block">
               <Button
@@ -706,6 +732,33 @@ export function Navigation() {
                   />
                 </svg>
                 <span className="text-sm font-medium">ورود</span>
+              </Button>
+            </Link>
+
+            <Link href="/cart" prefetch={true} className="inline-flex lg:hidden">
+              <Button
+                aria-label="سبد خرید"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full bg-amber-600 p-0 text-white shadow-lg transition-all duration-300 hover:bg-amber-700"
+              >
+                <svg
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4m1.6 8l-1.5 5h13.5M8 21a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z"
+                  />
+                </svg>
+                <span className="sr-only">سبد خرید</span>
+                {totalQuantity > 0 ? (
+                  <span className="absolute -right-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-md">
+                    {cartCountLabel}
+                  </span>
+                ) : null}
               </Button>
             </Link>
 
@@ -826,6 +879,32 @@ export function Navigation() {
                 className="w-full text-start hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
               >
                 تماس با ما
+              </Button>
+            </Link>
+            <Link href="/cart" prefetch={true} className="inline-flex">
+              <Button
+                aria-label="سبد خرید"
+                className="relative h-11 w-11 rounded-full bg-amber-600 p-0 text-white shadow-lg transition-all duration-300 hover:bg-amber-700"
+              >
+                <svg
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4m1.6 8l-1.5 5h13.5M8 21a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z"
+                  />
+                </svg>
+                <span className="sr-only">سبد خرید</span>
+                {totalQuantity > 0 ? (
+                  <span className="absolute -left-1.5 -top-1.5 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white shadow-md">
+                    {cartCountLabel}
+                  </span>
+                ) : null}
               </Button>
             </Link>
             {session ? (
