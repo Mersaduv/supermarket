@@ -127,7 +127,7 @@ export default function AboutSection() {
             <div className="about-image-container relative">
               <div className="rounded-3xl overflow-hidden">
                 <Image
-                  src="/images/logo2.png"
+                  src="/images/logo23.png"
                   alt="کریمی کمپنی"
                   width={600}
                   height={600}

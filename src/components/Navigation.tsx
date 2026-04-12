@@ -563,7 +563,7 @@ export function Navigation() {
             >
               <div className="py-2">
                 <Image
-                  src="/images/logo2.png"
+                  src="/images/logo23.png"
                   alt="logo"
                   width={64}
                   height={64}
