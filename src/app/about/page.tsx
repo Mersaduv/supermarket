@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "درباره ما - شرکت مرصاد لمیتد",
+  title: "درباره ما - کریمی کمپنی",
   description:
-    "شرکت مرصاد لمیتد با سال‌ها تجربه در زمینه تجارت لمیتد، ارائه‌دهنده بهترین خدمات و محصولات با کیفیت به مشتریان خود است",
-  keywords: ["درباره ما", "شرکت مرصاد لمیتد", "تجارت", "لمیتد", "کیفیت"], 
+    "کریمی کمپنی با سال‌ها تجربه در زمینه تامین و پخش مواد غذایی، ارائه‌دهنده خدمات و محصولات با کیفیت است",
+  keywords: ["درباره ما", "کریمی کمپنی", "تامین مواد غذایی", "کیفیت"], 
   openGraph: {
-    title: "درباره ما - شرکت مرصاد لمیتد",
-    description: "شرکت مرصاد لمیتد با سال‌ها تجربه در زمینه تجارت لمیتد",
+    title: "درباره ما - کریمی کمپنی",
+    description: "کریمی کمپنی با سال‌ها تجربه در زمینه تامین و پخش مواد غذایی",
     type: "website",
     locale: "fa_IR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "درباره ما - شرکت مرصاد لمیتد",
-    description: "شرکت مرصاد لمیتد با سال‌ها تجربه در زمینه تجارت لمیتد",
+    title: "درباره ما - کریمی کمپنی",
+    description: "کریمی کمپنی با سال‌ها تجربه در زمینه تامین و پخش مواد غذایی",
   },
 };
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
               درباره ما
             </h1>
             <p className="text-white/90 text-lg max-w-3xl mx-auto leading-relaxed">
-              شرکت مرصاد لمیتد با سال‌ها تجربه در زمینه تجارت لمیتد،
+              کریمی کمپنی با سال‌ها تجربه در زمینه تامین و پخش مواد غذایی،
               ارائه‌دهنده بهترین خدمات و محصولات با کیفیت به مشتریان خود است
             </p>
           </div>
@@ -146,7 +146,7 @@ export default function AboutPage() {
                 <div className="rounded-3xl overflow-hidden">
                   <Image
                     src="/images/logo2.png"
-                    alt="شرکت مرصاد لمیتد"
+                    alt="کریمی کمپنی"
                     width={600}
                     height={600}
                     className="w-2/3 h-auto object-cover about-image-hover mx-auto rounded-2xl"

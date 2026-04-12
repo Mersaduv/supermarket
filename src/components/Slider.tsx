@@ -97,7 +97,7 @@ export default function Slider() {
                 </div>
               </Link>
             ) : (
-              <div className="relative w-full h-96 md:h-[500px]">
+              <div className="relative w-full h-96 md:h-[530px]">
                 <Image
                   src={slider.imageUrl}
                   alt={slider.title}

@@ -16,14 +16,14 @@ const vazirmatn = Vazirmatn({
 
 export const metadata: Metadata = {
   title: {
-    default: "شرکت مرصاد لمیتد",
-    template: "%s | شرکت مرصاد لمیتد",
+    default: "کریمی کمپنی",
+    template: "%s | کریمی کمپنی",
   },
-  description: "سایت ساخته شده با Next.js و Prisma - شرکت مرصاد لمیتد محصولات و خدمات",
+  description: "سایت فروش و معرفی محصولات غذایی کریمی کمپنی",
   keywords: ["Next.js", "Prisma", "فارسی", "محصولات", "فروشگاه"],
-  authors: [{ name: "شرکت مرصاد لمیتد" }],
-  creator: "شرکت مرصاد لمیتد",
-  publisher: "شرکت مرصاد لمیتد",
+  authors: [{ name: "کریمی کمپنی" }],
+  creator: "کریمی کمپنی",
+  publisher: "کریمی کمپنی",
   formatDetection: {
     email: false,
     address: false,
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fa_IR",
     url: "/",
-    siteName: "شرکت مرصاد لمیتد",
-    title: "شرکت مرصاد لمیتد",
-    description: "سایت ساخته شده با Next.js و Prisma - شرکت مرصاد لمیتد محصولات و خدمات",
+    siteName: "کریمی کمپنی",
+    title: "کریمی کمپنی",
+    description: "سایت فروش و معرفی محصولات غذایی کریمی کمپنی",
   },
   twitter: {
     card: "summary_large_image",
-    title: "شرکت مرصاد لمیتد",
-    description: "سایت ساخته شده با Next.js و Prisma - شرکت مرصاد لمیتد محصولات و خدمات",
+    title: "کریمی کمپنی",
+    description: "سایت فروش و معرفی محصولات غذایی کریمی کمپنی",
   },
   robots: {
     index: true,

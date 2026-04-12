@@ -570,7 +570,7 @@ export function Navigation() {
                   className="w-20 h-20 object-cover rounded-full"
                 />
               </div>
-              <h1>شرکت مرصاد لمیتد</h1>
+              <h1>کریمی کمپنی</h1>
             </Link>
 
             {/* Desktop Navigation */}

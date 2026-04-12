@@ -12,7 +12,7 @@ export default function AboutSection() {
             درباره ما
           </h2>
           <p className="text-white/90 text-lg max-w-3xl mx-auto leading-relaxed">
-            شرکت مرصاد لمیتد با سال‌ها تجربه در زمینه تجارت لمیتد،
+            کریمی کمپنی با سال‌ها تجربه در زمینه تامین و پخش مواد غذایی،
             ارائه‌دهنده بهترین خدمات و محصولات با کیفیت به مشتریان خود است
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function AboutSection() {
               <div className="rounded-3xl overflow-hidden">
                 <Image
                   src="/images/logo2.png"
-                  alt="شرکت مرصاد لمیتد"
+                  alt="کریمی کمپنی"
                   width={600}
                   height={600}
                   className="w-2/3 h-auto object-cover about-image-hover mx-auto rounded-2xl"

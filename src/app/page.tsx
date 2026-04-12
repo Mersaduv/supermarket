@@ -6,19 +6,19 @@ import { Metadata } from "next";
 import AboutSection from "@/components/AboutSection";
 
 export const metadata: Metadata = {
-  title: "خانه - شرکت مرصاد لمیتد",
+  title: "خانه - کریمی کمپنی",
   description:
     ".",
-  keywords: ["شرکت مرصاد لمیتد", "فارسی", "محصولات"],
+  keywords: ["کریمی کمپنی", "فارسی", "محصولات"],
   openGraph: {
-    title: "خانه - شرکت مرصاد لمیتد", 
+    title: "خانه - کریمی کمپنی", 
     description: "",
     type: "website",
     locale: "fa_IR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "خانه - شرکت مرصاد لمیتد",
+    title: "خانه - کریمی کمپنی",
     description: "",
   },
 };

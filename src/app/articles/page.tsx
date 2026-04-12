@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "مقالات و راهنماها - شرکت مرصاد لمیتد",
+  title: "مقالات و راهنماها - کریمی کمپنی",
   description: "مجموعه مقالات و راهنماهای کاربردی برای خرید و تامین اقلام غذایی.",
   openGraph: {
-    title: "مقالات و راهنماها - شرکت مرصاد لمیتد",
+    title: "مقالات و راهنماها - کریمی کمپنی",
     description: "مجموعه مقالات و راهنماهای کاربردی برای خرید و تامین اقلام غذایی.",
     type: "website",
     locale: "fa_IR",
