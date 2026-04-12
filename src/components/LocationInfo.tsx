@@ -109,10 +109,10 @@ const LocationInfo = ({ coordinates, className = "" }: LocationInfoProps) => {
               <div>
                 <p className="text-sm text-gray-600">تلفن تماس</p>
                 <a 
-                  href="tel:0702185538"
+                  href="tel:0791954490"
                   className="text-orange-600 hover:text-orange-700 font-medium"
                 >
-                  0702185538
+                  0791954490
                 </a>
               </div>
             </div>

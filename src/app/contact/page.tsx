@@ -260,17 +260,17 @@ export default function ContactPage() {
                   <h3 className="contact-info-card-title">شماره تماس</h3>
                   <div className="space-y-2">
                     <a
-                      href="tel:0702185538"
+                      href="tel:0791954490"
                       className="contact-phone-link"
                     >
-                      <span className="font-mono">0702185538</span>
+                      <span className="font-mono">0791954490</span>
                       <span className="text-sm text-gray-500">(هرات)</span>
                     </a>
                     <a
-                      href="tel:0702185538"
+                      href="tel:0791954490"
                       className="contact-phone-link"
                     >
-                      <span className="font-mono">0702185538</span>
+                      <span className="font-mono">0791954490</span>
                       <span className="text-sm text-gray-500">(کابل)</span>
                     </a>
                   </div>

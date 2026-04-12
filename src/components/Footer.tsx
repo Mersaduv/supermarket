@@ -41,10 +41,10 @@ export default function Footer() {
                 <div className="footer-contact-item flex items-center gap-2">
                   <div className="footer-contact-icon w-4 h-4 bg-blue-400 rounded-full flex-shrink-0"></div>
                   <a
-                    href="tel:0702185538"
+                    href="tel:0791954490"
                     className="text-gray-200 hover:text-orange-300 transition-colors text-lg underline"
                   >
-                    0702185538
+                    0791954490
                   </a>
                 </div>
               </div>
@@ -72,10 +72,10 @@ export default function Footer() {
                 <div className="footer-contact-item flex items-center gap-2">
                   <div className="footer-contact-icon w-4 h-4 bg-blue-400 rounded-full flex-shrink-0"></div>
                   <a
-                    href="tel:0702185538"
+                    href="tel:0791954490"
                     className="text-gray-200 hover:text-orange-300 transition-colors text-lg underline"
                   >
-                    ۰۷۰۲۱۸۵۵۳۸
+                    0791954490
                   </a>
                 </div>
               </div>
